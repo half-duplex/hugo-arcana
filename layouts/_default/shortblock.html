@@ -44,10 +44,10 @@
         {{- with .Date }}<time>{{ . | time.Format ":date_medium" }}</time>{{ end }}
       {{ end }}
       <p>
-        {{ with .Description }}
+        {{ with .Summary }}
           {{- . }}
         {{- else }}
-          {{- .Summary }}
+          {{- .Description }}
         {{- end }}
       </p>
     </div>
