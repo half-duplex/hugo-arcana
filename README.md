@@ -27,6 +27,31 @@ Translations for template content like the contact form
 are located in the `i18n` directory.
 Please feel free to contribute more languages into this directory.
 
+To basically setup a multilingual site, add a language part like the following example to your ```config.toml```:
+```toml
+defaultContentLanguage = "en"
+[languages]
+    [languages.en]
+        Label = "English"
+        weight = 1
+    [languages.de]
+        Label = "Deutsch"
+        weight = 2
+```
+
+Then organize your multilingual pages inside the ```content```
+folder and save the pages for the main language as *.md
+while adding the language code to the others, e.g. *.de.md, like this:
+```
+_index.de.md
+_index.md
+about.de.md
+about.md
+contact.de.md
+contact.md
+...
+```
+
 ## Showcase
 If you use this theme and would like to be listed here, add your site in a pull
 request!
