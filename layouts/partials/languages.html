@@ -18,7 +18,7 @@
             {{- end }}
         <li>
             <a class="dropdown-item link depth-1{{ if eq $.Lang .Language.Lang }} selected{{ end }}" href="{{ $translation_link }}">
-                {{ .Language.LanguageName }}
+                {{ .Language.Label }}
             </a>
         </li>
         {{- end -}}

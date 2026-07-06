@@ -3,10 +3,10 @@
         {{- partial "languages.html" . }}
     {{- end -}}
     <div id="logo-wrapper"><h1><a href="{{ .Site.BaseURL }}" id="logo">
-        {{- if .Site.Data.globalheader.image }}
-            <img src="{{ .Site.Data.globalheader.image | relURL }}" alt="{{ .Site.Data.globalheader.image_alt }}" />
+        {{- if hugo.Data.globalheader.image }}
+            <img src="{{ hugo.Data.globalheader.image | relURL }}" alt="{{ hugo.Data.globalheader.image_alt }}" />
         {{- end }}
-        {{ with .Site.Data.globalheader.title }}{{ . | markdownify }}{{ else }}{{ .Site.Title }}{{ end }}
+        {{ with hugo.Data.globalheader.title }}{{ . | markdownify }}{{ else }}{{ .Site.Title }}{{ end }}
     </a></h1></div>
 
     <nav id="nav">
