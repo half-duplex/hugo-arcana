@@ -1,6 +1,8 @@
 // html-grid.scss v1.0 | @ajlkn | MIT licensed */
 
+@use "sass:list";
 @use "sass:math";
+@use "sass:meta";
 
 // Mixins.
 
@@ -17,7 +19,7 @@
 			// Suffixes.
 				$suffixes: null;
 
-				@if (type-of($suffix) == 'list') {
+				@if (meta.type-of($suffix) == 'list') {
 					$suffixes: $suffix;
 				}
 				@else {
@@ -28,10 +30,10 @@
 				$guttersCols: null;
 				$guttersRows: null;
 
-				@if (type-of($gutters) == 'list') {
+				@if (meta.type-of($gutters) == 'list') {
 
-					$guttersCols: nth($gutters, 1);
-					$guttersRows: nth($gutters, 2);
+					$guttersCols: list.nth($gutters, 1);
+					$guttersRows: list.nth($gutters, 2);
 
 				}
 				@else {

@@ -1,3 +1,9 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "sass:string";
+
 /// Removes a specific item from a list.
 /// @author Hugo Giraudel
 /// @param {list} $list List.
@@ -7,26 +13,26 @@
 
     $result: null;
 
-    @if type-of($index) != number {
-        @warn "$index: #{quote($index)} is not a number for `remove-nth`.";
+    @if meta.type-of($index) != number {
+        @warn "$index: #{string.quote($index)} is not a number for `remove-nth`.";
     }
     @else if $index == 0 {
         @warn "List index 0 must be a non-zero integer for `remove-nth`.";
     }
-    @else if abs($index) > length($list) {
-        @warn "List index is #{$index} but list is only #{length($list)} item long for `remove-nth`.";
+    @else if math.abs($index) > list.length($list) {
+        @warn "List index is #{$index} but list is only #{list.length($list)} item long for `remove-nth`.";
     }
     @else {
 
         $result: ();
         @if $index < 0 {
-            $index: length($list) + $index + 1;
+            $index: list.length($list) + $index + 1;
         }
 
-        @for $i from 1 through length($list) {
+        @for $i from 1 through list.length($list) {
 
             @if $i != $index {
-                $result: append($result, nth($list, $i));
+                $result: list.append($result, list.nth($list, $i));
             }
 
         }
@@ -44,12 +50,12 @@
 /// @return {string} Value.
 @function val($map, $keys...) {
 
-    @if nth($keys, 1) == null {
+    @if list.nth($keys, 1) == null {
         $keys: remove-nth($keys, 1);
     }
 
     @each $key in $keys {
-        $map: map-get($map, $key);
+        $map: map.get($map, $key);
     }
 
     @return $map;
