@@ -1,3 +1,5 @@
+@use "sass:color";
+
 @import 'libs/vars';
 @import 'libs/functions';
 @import 'libs/mixins';
@@ -705,12 +707,12 @@
         letter-spacing: -0.025em;
 
         &:hover {
-            background-color: lighten(_palette(accent, bg), 5);
+            background-color: color.adjust(_palette(accent, bg), $lightness: 5%);
             color: _palette(accent, fg) !important;
         }
 
         &:active {
-            background-color: darken(_palette(accent, bg), 5);
+            background-color: color.adjust(_palette(accent, bg), $lightness: -5%);
             color: _palette(accent, fg);
         }
 
@@ -719,11 +721,11 @@
             color: _palette(accent, fg);
 
             &:hover {
-                background-color: lighten(_palette(obscure, bg-light), 5);
+                background-color: color.adjust(_palette(obscure, bg-light), $lightness: 5%);
             }
 
             &:active {
-                background-color: darken(_palette(obscure, bg-light), 5);
+                background-color: color.adjust(_palette(obscure, bg-light), $lightness: -5%);
             }
         }
 
@@ -950,7 +952,7 @@
                 }
 
                 a {
-                    border-bottom-color: transparentize(_palette(accent, fg), 0.5);
+                    border-bottom-color: color.adjust(_palette(accent, fg), $alpha: -0.5);
 
                     &:hover {
                         border-bottom-color: transparent;
@@ -1073,7 +1075,7 @@
 
         a {
             color: inherit;
-            border-bottom-color: transparentize(_palette(fg), 0.75);
+            border-bottom-color: color.adjust(_palette(fg), $alpha: -0.75);
 
             &:hover {
                 color: _palette(accent, bg);
@@ -1494,7 +1496,7 @@
                 .link {
                     border-bottom: 0;
                     border-top: solid 1px rgba(255,255,255,0.05);
-                    color: darken(_palette(accent, fg), 46.5);
+                    color: color.adjust(_palette(accent, fg), $lightness: -46.5%);
                     display: block;
                     height: 48px;
                     line-height: 48px;
