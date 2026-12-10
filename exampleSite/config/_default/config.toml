@@ -1,5 +1,5 @@
 baseURL = "https://example.org/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Arcana for Hugo"
 theme = "hugo-arcana"
 copyright = "© Untitled. All rights reserved"
@@ -7,13 +7,13 @@ copyright = "© Untitled. All rights reserved"
 defaultContentLanguage = "en"
 [languages]
     [languages.en]
-        languageName = "English"
+        label = "English"
         weight = 1
     [languages.de]
-        languageName = "Deutsch"
+        label = "Deutsch"
         weight = 2
     [languages.es]
-        languageName = "Spanish"
+        label = "Spanish"
         weight = 3
 
 [taxonomies]
