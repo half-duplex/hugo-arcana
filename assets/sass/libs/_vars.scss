@@ -1,3 +1,7 @@
+@use "sass:map";
+@use "sass:meta";
+@use "custom_vars";
+
 // Misc.
     $misc: (
         z-index-base:   10000
@@ -38,3 +42,14 @@
             fg: #c0c0c0
         )
     );
+
+// Overrides.
+    // A site replaces any of the maps above by defining a variable of the same
+    // name in its own assets/sass/libs/_custom_vars.scss, e.g. `$palette: (...);`.
+    $_custom: meta.module-variables("custom_vars");
+
+    @if map.has-key($_custom, "misc") { $misc: map.get($_custom, "misc"); }
+    @if map.has-key($_custom, "duration") { $duration: map.get($_custom, "duration"); }
+    @if map.has-key($_custom, "size") { $size: map.get($_custom, "size"); }
+    @if map.has-key($_custom, "font") { $font: map.get($_custom, "font"); }
+    @if map.has-key($_custom, "palette") { $palette: map.get($_custom, "palette"); }

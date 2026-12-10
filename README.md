@@ -20,7 +20,20 @@ The mostly-empty `_index.md` files are required for marking of the active menu
 item to work correctly.
 
 You can add your own styles in your site's `assets/sass/custom.scss`, which is
-included at the end of the theme's `main.scss`.
+included at the end of the theme's `main.scss`. It can use the theme's helper
+functions (`palette()`, `size()`, `font()`, `duration()`, `misc()`) and mixins
+(e.g. `@include breakpoint('<=mobile')`).
+
+To change colors and other settings, define any of `$palette`, `$size`, `$font`,
+`$duration` or `$misc` in your site's `assets/sass/libs/_custom_vars.scss`.
+A variable defined there replaces the theme's whole map of the same name
+(see the theme's `assets/sass/libs/_vars.scss` for the defaults).
+This file is loaded as a Sass module, so it can only define variables: it cannot
+refer to the theme's variables or functions.
+
+**Upgrading:** the helper functions used to be called `_palette()`, `_size()`,
+`_font()`, `_duration()` and `_misc()`. Rename them in your `custom.scss` when
+you update the theme.
 
 ## Multilingual
 Translations for template content like the contact form
