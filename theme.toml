@@ -17,7 +17,7 @@ features = [
     "blog",
     "multilingual",
 ]
-min_version = 0.128
+min_version = 0.158
 
 [author]
   name = "Trevor Bergeron"
