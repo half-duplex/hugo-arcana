@@ -1,9 +1,6 @@
 @use "sass:color";
-@use 'libs/functions' as *;
-@use 'libs/mixins' as *;
-@use 'libs/vendor' as *;
-@use 'libs/breakpoints' as *;
-@use 'libs/html-grid' as *;
+@use "sass:meta";
+@use 'libs' as *;
 
 @import url("css/fontawesome-all.min.css");
 @import url("css/font-source-sans-pro.css");
@@ -1726,4 +1723,5 @@
 
     }
 
-@import 'custom.scss';
+// The site's own styles (assets/sass/custom.scss), last so they win.
+@include meta.load-css('custom');
